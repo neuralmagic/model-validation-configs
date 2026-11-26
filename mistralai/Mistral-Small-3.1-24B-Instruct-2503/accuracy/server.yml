@@ -1,0 +1,18 @@
+# Accuracy server for Mistral-Small-3.1-24B-Instruct-2503.
+# Keep mistral tokenizer/config/load formats — this is the supported vLLM path
+# (mistral_common). Do NOT fall back to HF tokenizer_mode to "fix" lm-eval:
+# the HF tokenizer.json for this model ships a broken pretokenizer regex
+# (https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84).
+#
+# gsm8k strict-match previously collapsed to ~0 on HPU because lm-eval defaulted
+# to tokenized_requests=True (HF token IDs) against this mistral_common server,
+# producing space-less generations (e.g. "####18"). nm-cicd now sends text
+# prompts (tokenized_requests=False); see accuracy/client.yml.
+enable-chunked-prefill: true
+max-model-len: 9000
+tensor-parallel-size: 1
+trust-remote-code: true
+uvicorn-log-level: debug
+tokenizer_mode: mistral
+config_format: mistral
+load_format: mistral

@@ -1,0 +1,12 @@
+# lm-eval local-completions model_args for this model.
+#
+# Root cause (do not "fix" by dropping gaudi3_solo or switching to
+# flexible-extract): lm-eval's default tokenized_requests=True encodes prompts
+# with the Hugging Face tokenizer and posts token IDs. That HF tokenizer has a
+# broken pretokenizer regex for this checkpoint (HF discussion #84), while the
+# vLLM server uses tokenizer_mode=mistral (mistral_common). The mismatched
+# token-ID prompts make the model emit space-less text ("####18" instead of
+# "#### 18"), so gsm8k exact_match,strict-match → ~0 while flexible-extract
+# stays ~0.81. Send text and let the server tokenize.
+tokenized_requests: false
+trust_remote_code: true
