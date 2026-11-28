@@ -9,4 +9,3 @@
 # "#### 18"), so gsm8k exact_match,strict-match → ~0 while flexible-extract
 # stays ~0.81. Send text and let the server tokenize.
 tokenized_requests: false
-trust_remote_code: true
