@@ -1,0 +1,19 @@
+# Amazon Ergo (MXFP4, ~626 GB weights) - 0-day smoke config for b200_octo
+# (8x B200 192 GB, TP8/EP8). Adapted from the upstream single-node B300
+# recipe (https://recipes.vllm.ai/Amazon-FMR/Ergo).
+#
+# Conservative first-smoke variant per 0-day practice: no DSpark speculator
+# (draft-model download + speculative-config is the follow-up iteration),
+# capped context for fast startup. Layer on selective-FP8 KV (already on)
+# and attention-config tuning once the base serve is proven.
+tensor-parallel-size: 8
+enable-expert-parallel: true
+moe-backend: deep_gemm_mega_moe
+attention-backend: FLASHINFER
+kv-cache-dtype: fp8
+kv-cache-dtype-skip-layers: sliding_window
+enable-batch-sharded-sampling: true
+reasoning-parser: ergo
+tool-call-parser: ergo
+enable-auto-tool-choice: true
+max-model-len: 8192
