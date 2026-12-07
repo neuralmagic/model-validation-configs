@@ -8,7 +8,7 @@
 # and attention-config tuning once the base serve is proven.
 tensor-parallel-size: 8
 enable-expert-parallel: true
-moe-backend: deep_gemm_mega_moe
+moe-backend: flashinfer_moe_ep_mega_deep_gemm
 attention-backend: FLASHINFER
 kv-cache-dtype: fp8
 kv-cache-dtype-skip-layers: sliding_window
