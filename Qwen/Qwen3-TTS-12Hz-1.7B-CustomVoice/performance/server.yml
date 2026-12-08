@@ -1,0 +1,4 @@
+# Qwen3-TTS speech benchmark server config. The Omni image applies
+# per-stage settings; do not set a global tensor-parallel-size (see
+# stage-overrides.json next to this file).
+{}

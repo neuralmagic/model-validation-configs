@@ -1,0 +1,25 @@
+# GuideLLM speech benchmark for Qwen3-TTS via the vLLM-Omni image.
+# The tokenizer is resolved automatically from the backend model.
+backend:
+  model: Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+  request_format: /v1/audio/speech
+  stream: true
+  audio_output_sample_rate: 24000
+  audio_output_channels: 1
+  extras:
+    body:
+      voice: vivian
+      language: English
+      response_format: pcm
+      stream_format: audio
+      stream: true
+profile:
+  kind: synchronous
+constraints:
+  - kind: max_requests
+    count: 10
+data:
+  kind: synthetic_text
+  prompt_tokens: 32
+  output_tokens: 16
+seed: 42
