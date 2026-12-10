@@ -1,0 +1,11 @@
+# Qwen3.8-27B-MXFP4 (GDN/mamba hybrid, MXFP4 quantized).
+# h100_solo at TP1: default max_num_seqs (1024) exceeds the available Mamba
+# cache blocks (1012) and blocks full-decode cudagraph capture (a100_solo
+# passed with the default; the cap is safe for all profiles).
+# Mirrors Qwen3.8-27B / -NVFP4 variant configs (RHAI-149710).
+max-model-len: 8192
+tensor-parallel-size: 1
+trust-remote-code: true
+uvicorn-log-level: debug
+no-enable-prefix-caching: true
+max-num-seqs: 256
