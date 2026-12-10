@@ -1,0 +1,28 @@
+backend:
+  request_format: /v1/audio/speech
+  stream: true
+  audio_output_sample_rate: 24000
+  audio_output_channels: 1
+  extras:
+    body:
+      voice: vivian
+      language: English
+      response_format: pcm
+      stream_format: audio
+      stream: true
+tokenizer:
+  kind: huggingface_auto
+  model: Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+  load_kwargs:
+    revision: 0c0e3051f131929182e2c023b9537f8b1c68adfe
+    token: false
+data:
+  kind: synthetic_text
+  prompt_tokens: 32
+  output_tokens: 16
+profile:
+  kind: synchronous
+constraints:
+  - kind: max_requests
+    count: 10
+seed: 42
