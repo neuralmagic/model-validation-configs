@@ -1,0 +1,14 @@
+# Ricursive Ripple-65B Preview (NVFP4, ~35 GB weights) - 0-day smoke config
+# for b200_solo (1x B200 192 GB, TP1). Adapted from the upstream single-GPU
+# Blackwell recipe (https://recipes.vllm.ai/ricursiveAI/Ripple-65B-Preview).
+#
+# Conservative first-smoke variant per 0-day practice: no DFlash2 speculator
+# (draft-model download + speculative-config is the follow-up iteration),
+# capped context for fast startup (full 2M-token context KV does not fit on
+# one GPU). Ripple decides per turn whether to reason; empty reasoning_content
+# on direct answers is expected behavior, not a parser failure.
+tensor-parallel-size: 1
+reasoning-parser: ripple
+tool-call-parser: ripple
+enable-auto-tool-choice: true
+max-model-len: 8192
