@@ -1,0 +1,13 @@
+# Thinking Machines Inkling 2 Mini (26B total / 3.5B active looped multimodal
+# MoE, ~20 GB mixed NVFP4/MXFP8 checkpoint, Apache-2.0, not HF-gated) - 0-day
+# smoke config for b200_solo (1x B200 192 GB, TP1), validated on the vLLM
+# v0.35.0 midstream image (RHAI-152118).
+#
+# Upstream recipe: https://recipes.vllm.ai/thinkingmachines/Inkling-2-Mini
+# Conservative first-smoke variant per 0-day practice: no DSpark speculator
+# (the bundled speculator + speculative-config is the follow-up iteration),
+# capped context for fast startup (full 1M-token context is unnecessary for
+# smoke; KV fits easily on B200 but slows startup download/warmup).
+tensor-parallel-size: 1
+reasoning-parser: inkling
+max-model-len: 8192
