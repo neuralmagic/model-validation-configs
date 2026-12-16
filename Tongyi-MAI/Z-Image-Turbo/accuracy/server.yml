@@ -1,0 +1,5 @@
+# Tongyi-MAI/Z-Image-Turbo smoke configuration (vLLM-Omni image generation)
+# Mirrors the GPU online-serving profile from recipes/Tongyi-MAI/Z-Image-Turbo.md
+# in nm-vllm-omni-ent: `vllm serve Tongyi-MAI/Z-Image-Turbo --omni`
+# First-pass smoke for RHAI-151574: minimal flags, no speculator.
+omni: true
