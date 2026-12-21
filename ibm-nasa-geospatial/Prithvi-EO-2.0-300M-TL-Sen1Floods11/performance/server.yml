@@ -4,5 +4,8 @@ trust-remote-code: true
 uvicorn-log-level: debug
 io-processor-plugin: terratorch_segmentation
 skip-tokenizer-init: true
+# TerraTorch uses token ID 1 as a placeholder for image input.
+hf-overrides:
+  vocab_size: 2
 enforce-eager: true
 enable-mm-embeds: true
